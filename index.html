@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dynamic Motion 2026 – Professional Motion Graphics Suite</title>
+  <meta name="description" content="Dynamic Motion 2026 is the ultimate professional alternative to Adobe After Effects. ₹200/month subscription. Created by Satyam Jaiswal." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+  <!-- Ambient Background Glow -->
+  <div class="ambient-glow"></div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Dynamic Motion <span class="badge">2026</span></span>
+      </div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#about">Creator</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero">
+    <div class="hero-container">
+      <div class="tag">🚀 The Next-Gen After Effects Alternative</div>
+      <h1>Create Cinema-Grade Motion Graphics on PC</h1>
+      <p class="hero-subtext">
+        Lightning-fast 2D & 3D compositing, keyframing, particle effects, and GPU acceleration. Professional performance for just ₹200/month.
+      </p>
+      
+      <!-- Single Lock/Unlock Action Box -->
+      <div class="paywall-box">
+        <div id="statusBadge" class="status-badge status-locked">
+          🔒 STATUS: DOWNLOAD LOCKED (PAYMENT OF ₹200 REQUIRED)
+        </div>
+        
+        <button id="mainPayBtn" class="btn btn-primary btn-large pay-trigger w-100">
+          <span class="icon">💳</span> Pay ₹200 to Unlock & Download App
+        </button>
+
+        <div id="unlockedDownloadArea" class="unlocked-area hidden">
+          <div class="success-message">🎉 Payment Confirmed! Your PC App Installer is Unlocked.</div>
+          <a id="directDownloadBtn" class="btn btn-success btn-large w-100" href="https://tmpfiles.org/dl/wIwAzz79dB2o/dynamic_motion_setup_1.0.0.exe" target="_blank" download="Dynamic_Motion_2026_Setup.exe">
+            <span class="icon">📥</span> DOWNLOAD DYNAMIC MOTION 2026 (SETUP.EXE - 82 MB)
+          </a>
+        </div>
+      </div>
+
+      <p class="file-info">Windows 10/11 64-bit • Official PC Installer by Satyam Jaiswal</p>
+    </div>
+  </header>
+
+  <!-- Features Grid Section -->
+  <section id="features" class="section features-section">
+    <div class="container">
+      <h2 class="section-title">Engineered for High-Performance Creators</h2>
+      <p class="section-subtitle">Everything you need to replace heavy, expensive subscription suites.</p>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🎬</div>
+          <h3>Advanced Layer Compositing</h3>
+          <p>Unlimited video, vector, and audio layers with blending modes, masks, and track mattes.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">⚡</div>
+          <h3>Real-time GPU Rendering</h3>
+          <p>Supercharged rendering pipeline designed for modern graphics cards with instant preview playback.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">✨</div>
+          <h3>Built-in VFX & Particles</h3>
+          <p>Comprehensive library of motion blur, glow, distortion, 3D camera tracking, and particle simulation.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">🎨</div>
+          <h3>Sleek Modern UI</h3>
+          <p>Intuitive dark-mode workspace tailored for maximum efficiency and smooth workflow.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section id="pricing" class="section pricing-section">
+    <div class="container">
+      <h2 class="section-title">Simple & Affordable Pricing</h2>
+      <div class="pricing-card-wrapper">
+        <div class="pricing-card">
+          <div class="popular-tag">MOST POPULAR</div>
+          <h3>Monthly Pro Subscription</h3>
+          <div class="price-display">
+            <span class="currency">₹</span><span class="amount">200</span><span class="period">/ month</span>
+          </div>
+          <p class="pricing-desc">Full access to Dynamic Motion 2026, all pro features, and monthly updates.</p>
+          <ul class="pricing-features">
+            <li>✔ Full Version Windows Installer</li>
+            <li>✔ All Premium FX & 3D Tools</li>
+            <li>✔ No Watermark & Commercial License</li>
+            <li>✔ Instant UPI Payment Activation</li>
+          </ul>
+          <button class="btn btn-primary pay-trigger w-100">
+            Pay ₹200 via UPI & Unlock Download
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer & Developer Credits -->
+  <footer id="about" class="footer">
+    <div class="container footer-content">
+      <div class="footer-info">
+        <h3>Dynamic Motion 2026</h3>
+        <p>Created & Developed by <strong>Satyam Jaiswal</strong>.</p>
+        <p class="copyright">© 2026 Satyam Jaiswal. All rights reserved.</p>
+      </div>
+      <div class="footer-links">
+        <p>UPI Payment ID: <code>8329796119@axl</code></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Unified Payment Modal -->
+  <div id="paymentModal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose">&times;</button>
+      
+      <div id="paymentStep" class="modal-step active">
+        <div class="modal-header">
+          <span class="modal-icon">💳</span>
+          <h3>Pay ₹200 to Unlock Download</h3>
+          <p>Scan the QR code or pay via UPI to unlock installer.</p>
+        </div>
+        
+        <div class="modal-body">
+          <div class="qr-container">
+            <img id="qrCodeImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D8329796119%40axl%26pn%3DDynamic%20Motion%202026%26am%3D200%26tn%3DMonthly%2520Subscription" alt="UPI QR Code" />
+            <p class="qr-label">Scan with Google Pay, PhonePe, Paytm, or BHIM</p>
+          </div>
+
+          <div class="upi-box">
+            <span class="upi-title">UPI ID:</span>
+            <code id="upiId">8329796119@axl</code>
+            <button id="copyUpiBtn" class="btn-copy">📋 Copy</button>
+          </div>
+
+          <div class="utr-input-group">
+            <label for="utrInput">UPI Transaction ID / UTR Number (Optional):</label>
+            <input type="text" id="utrInput" placeholder="e.g. 420918274819" maxlength="12" />
+          </div>
+
+          <button id="confirmPayBtn" class="btn btn-primary w-100 btn-large">
+            ✅ I Have Paid ₹200 - Unlock Download Now
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copied UPI ID to Clipboard!</div>
+
+  <script src="script.js?v=2"></script>
+</body>
+</html>
