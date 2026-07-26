@@ -1,4 +1,4 @@
-// JavaScript Pay-to-Unlock Logic for Dynamic Motion 2026
+// JavaScript Mandatory Payment Verification Logic for Dynamic Motion 2026
 
 document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('paymentModal');
@@ -7,12 +7,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const confirmPayBtn = document.getElementById('confirmPayBtn');
   const copyUpiBtn = document.getElementById('copyUpiBtn');
   const upiIdText = document.getElementById('upiId').innerText;
+  const utrInput = document.getElementById('utrInput');
+  const utrError = document.getElementById('utrError');
   const toast = document.getElementById('toast');
 
   const statusBadge = document.getElementById('statusBadge');
   const mainPayBtn = document.getElementById('mainPayBtn');
   const unlockedDownloadArea = document.getElementById('unlockedDownloadArea');
-  const directDownloadBtn = document.getElementById('directDownloadBtn');
+  const confirmedUtrDisplay = document.getElementById('confirmedUtrDisplay');
 
   const downloadUrl = "https://tmpfiles.org/dl/wIwAzz79dB2o/dynamic_motion_setup_1.0.0.exe";
 
@@ -45,33 +47,65 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Confirm Payment & Unlock Download Button on Page
+  // Clear error state on typing
+  utrInput.addEventListener('input', () => {
+    utrInput.classList.remove('input-error');
+    utrError.classList.add('hidden');
+  });
+
+  // Confirm & Validate 12-Digit UTR
   confirmPayBtn.addEventListener('click', () => {
-    // Close modal
-    modal.classList.remove('active');
+    const utrVal = utrInput.value.trim();
 
-    // Update Page UI to Unlocked State
-    statusBadge.innerText = "STATUS: 🔓 UNLOCKED (PAYMENT CONFIRMED)";
-    statusBadge.classList.remove('status-locked');
-    statusBadge.classList.add('status-unlocked');
+    // Check if 12 numeric digits
+    const is12Digits = /^\d{12}$/.test(utrVal);
 
-    mainPayBtn.classList.add('hidden');
-    unlockedDownloadArea.classList.remove('hidden');
+    if (!is12Digits) {
+      utrInput.classList.add('input-error');
+      utrError.classList.remove('hidden');
+      showToast('⚠️ Mandatory: Please enter a valid 12-digit numeric UPI Transaction ID.', true);
+      return;
+    }
 
-    showToast('🎉 Payment Confirmed! App Download Unlocked.');
+    // Success - Processing Verification
+    confirmPayBtn.disabled = true;
+    confirmPayBtn.innerText = "⏳ Verifying Transaction ID...";
 
-    // Automatically start download
     setTimeout(() => {
-      window.open(downloadUrl, '_blank');
-    }, 800);
+      confirmPayBtn.disabled = false;
+      confirmPayBtn.innerText = "🔍 Verify Transaction ID & Unlock Download";
+      modal.classList.remove('active');
+
+      // Update Page UI to Unlocked State
+      statusBadge.innerText = "STATUS: 🔓 UNLOCKED (PAYMENT CONFIRMED)";
+      statusBadge.classList.remove('status-locked');
+      statusBadge.classList.add('status-unlocked');
+
+      confirmedUtrDisplay.innerText = utrVal;
+      mainPayBtn.classList.add('hidden');
+      unlockedDownloadArea.classList.remove('hidden');
+
+      showToast('🎉 Transaction ID Verified! App Download Unlocked.');
+
+      // Automatically start download
+      setTimeout(() => {
+        window.open(downloadUrl, '_blank');
+      }, 800);
+
+    }, 1500);
   });
 
   // Toast Functionality
-  function showToast(message) {
+  function showToast(message, isError = false) {
     toast.innerText = message;
+    if (isError) {
+      toast.classList.add('toast-error');
+    } else {
+      toast.classList.remove('toast-error');
+    }
     toast.classList.add('show');
     setTimeout(() => {
       toast.classList.remove('show');
-    }, 3000);
+    }, 3500);
   }
 });

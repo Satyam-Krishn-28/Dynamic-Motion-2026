@@ -168,6 +168,11 @@ body {
   color: #10b981;
   font-size: 1.1rem;
   font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+.utr-confirmed {
+  font-size: 0.9rem;
+  color: #a5b4fc;
   margin-bottom: 1rem;
 }
 
@@ -436,7 +441,7 @@ body {
   border: 1px solid var(--border-color);
   padding: 0.6rem 1rem;
   border-radius: 10px;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
 }
 .upi-box code {
   color: #a5b4fc;
@@ -461,8 +466,12 @@ body {
 .utr-input-group label {
   display: block;
   font-size: 0.85rem;
-  color: var(--text-muted);
+  color: #e2e8f0;
   margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.utr-input-group label .required {
+  color: #ef4444;
 }
 .utr-input-group input {
   width: 100%;
@@ -471,12 +480,23 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 8px;
   color: #fff;
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-family: inherit;
   outline: none;
+  letter-spacing: 1px;
+}
+.utr-input-group input.input-error {
+  border-color: #ef4444 !important;
+  background: rgba(239, 68, 68, 0.1);
 }
 .utr-input-group input:focus {
   border-color: var(--primary-accent);
+}
+.utr-error {
+  display: block;
+  font-size: 0.8rem;
+  color: #fca5a5;
+  margin-top: 0.35rem;
 }
 
 /* Toast */
@@ -493,6 +513,9 @@ body {
   box-shadow: 0 5px 20px rgba(0,0,0,0.3);
   transition: transform 0.3s ease;
   z-index: 2000;
+}
+.toast.toast-error {
+  background: #ef4444 !important;
 }
 .toast.show {
   transform: translateX(-50%) translateY(0);

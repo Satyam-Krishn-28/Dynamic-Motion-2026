@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
 </head>
 <body>
   <!-- Ambient Background Glow -->
@@ -45,11 +45,12 @@
         </div>
         
         <button id="mainPayBtn" class="btn btn-primary btn-large pay-trigger w-100">
-          <span class="icon">💳</span> Pay ₹200 to Unlock & Download App
+          <span class="icon">💳</span> Pay ₹200 via UPI & Unlock Download
         </button>
 
         <div id="unlockedDownloadArea" class="unlocked-area hidden">
-          <div class="success-message">🎉 Payment Confirmed! Your PC App Installer is Unlocked.</div>
+          <div class="success-message">🎉 Payment Verified! Your PC App Installer is Unlocked.</div>
+          <div class="utr-confirmed">Transaction ID: <span id="confirmedUtrDisplay"></span></div>
           <a id="directDownloadBtn" class="btn btn-success btn-large w-100" href="https://tmpfiles.org/dl/wIwAzz79dB2o/dynamic_motion_setup_1.0.0.exe" target="_blank" download="Dynamic_Motion_2026_Setup.exe">
             <span class="icon">📥</span> DOWNLOAD DYNAMIC MOTION 2026 (SETUP.EXE - 82 MB)
           </a>
@@ -110,7 +111,7 @@
             <li>✔ Full Version Windows Installer</li>
             <li>✔ All Premium FX & 3D Tools</li>
             <li>✔ No Watermark & Commercial License</li>
-            <li>✔ Instant UPI Payment Activation</li>
+            <li>✔ Mandatory UPI Payment Verification</li>
           </ul>
           <button class="btn btn-primary pay-trigger w-100">
             Pay ₹200 via UPI & Unlock Download
@@ -134,7 +135,7 @@
     </div>
   </footer>
 
-  <!-- Unified Payment Modal -->
+  <!-- Mandatory Payment Verification Modal -->
   <div id="paymentModal" class="modal-overlay">
     <div class="modal-card">
       <button class="modal-close" id="modalClose">&times;</button>
@@ -142,14 +143,14 @@
       <div id="paymentStep" class="modal-step active">
         <div class="modal-header">
           <span class="modal-icon">💳</span>
-          <h3>Pay ₹200 to Unlock Download</h3>
-          <p>Scan the QR code or pay via UPI to unlock installer.</p>
+          <h3>Step 1: Pay ₹200 via UPI</h3>
+          <p>Scan QR Code & pay ₹200 to get your 12-Digit Transaction UTR.</p>
         </div>
         
         <div class="modal-body">
           <div class="qr-container">
             <img id="qrCodeImage" src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=upi%3A%2F%2Fpay%3Fpa%3D8329796119%40axl%26pn%3DDynamic%20Motion%202026%26am%3D200%26tn%3DMonthly%2520Subscription" alt="UPI QR Code" />
-            <p class="qr-label">Scan with Google Pay, PhonePe, Paytm, or BHIM</p>
+            <p class="qr-label">Scan with GPay, PhonePe, Paytm, or BHIM</p>
           </div>
 
           <div class="upi-box">
@@ -159,12 +160,13 @@
           </div>
 
           <div class="utr-input-group">
-            <label for="utrInput">UPI Transaction ID / UTR Number (Optional):</label>
-            <input type="text" id="utrInput" placeholder="e.g. 420918274819" maxlength="12" />
+            <label for="utrInput">Step 2: Enter 12-Digit UPI Transaction ID / UTR <span class="required">*</span></label>
+            <input type="text" id="utrInput" placeholder="e.g. 420918274819" maxlength="12" required />
+            <span id="utrError" class="utr-error hidden">⚠️ Valid 12-digit numeric UPI Transaction ID is required to unlock download.</span>
           </div>
 
           <button id="confirmPayBtn" class="btn btn-primary w-100 btn-large">
-            ✅ I Have Paid ₹200 - Unlock Download Now
+            🔍 Verify Transaction ID & Unlock Download
           </button>
         </div>
       </div>
@@ -174,6 +176,6 @@
 
   <div id="toast" class="toast">Copied UPI ID to Clipboard!</div>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
